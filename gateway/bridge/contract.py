@@ -33,10 +33,10 @@ def parse(payload: bytes, now=time.time) -> Reading:
     """Decode a node telemetry payload (CBOR preferred, JSON fallback) and validate it."""
     try:
         data = cbor2.loads(payload)
-    except Exception:
+    except Exception:  # noqa: BLE001 - untrusted bytes: any decode failure means "not CBOR"
         try:
             data = json.loads(payload)
-        except Exception:
+        except (ValueError, RecursionError):
             raise ContractError("payload is neither valid CBOR nor JSON") from None
     if not isinstance(data, dict):
         raise ContractError("payload must be a map")

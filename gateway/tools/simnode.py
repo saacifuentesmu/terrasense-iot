@@ -12,6 +12,7 @@ import logging
 import random
 
 import aiocoap
+import aiocoap.error
 import cbor2
 
 log = logging.getLogger("simnode")
@@ -35,7 +36,7 @@ async def run(host: str, node: str, interval: float) -> None:
         try:
             resp = await ctx.request(msg).response
             log.info("seq=%d t=%.1f rh=%.1f -> %s", seq, t, rh, resp.code)
-        except Exception as e:
+        except (aiocoap.error.Error, OSError) as e:
             log.warning("seq=%d send failed: %s", seq, e)
         seq += 1
         up_ms += int(interval * 1000)

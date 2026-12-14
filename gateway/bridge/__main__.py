@@ -4,6 +4,8 @@ import argparse
 import asyncio
 import logging
 
+log = logging.getLogger("bridge")
+
 
 async def main() -> None:
     ap = argparse.ArgumentParser(description="TerraSense CoAP → Firestore bridge")
@@ -26,8 +28,8 @@ async def main() -> None:
     from .server import make_context
 
     await make_context(store, bind=args.bind)
-    logging.info("bridge listening on coap://[%s]/telemetry (%s)",
-                 args.bind, "dry-run" if args.dry_run else "firestore")
+    log.info("bridge listening on coap://[%s]/telemetry (%s)",
+             args.bind, "dry-run" if args.dry_run else "firestore")
     await asyncio.get_running_loop().create_future()  # serve forever
 
 

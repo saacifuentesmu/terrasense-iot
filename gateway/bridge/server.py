@@ -3,7 +3,7 @@
 import logging
 
 import aiocoap
-import aiocoap.resource as resource
+from aiocoap import resource
 
 from . import contract
 from .store import Store

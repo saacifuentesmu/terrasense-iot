@@ -1,7 +1,7 @@
 ---
 doc-id: TS-ADR-0001
 title: ADR-0001 — nRF over ESP for sensor nodes
-status: accepted
+status: superseded by ADR-0005
 date: 2026-06-12
 ---
 

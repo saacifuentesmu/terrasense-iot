@@ -1,7 +1,7 @@
 ---
 doc-id: TS-ADR-0004
 title: ADR-0004 — Raspberry Pi + nRF52840 RCP as border router
-status: accepted
+status: superseded by ADR-0005
 date: 2026-07-12
 ---
 
